@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>약수사 소식</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">약수사<small>은평 진관동</small></a>
+    <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu">☰</button>
+    <ul class="menu" id="menu">
+      <li><a href="about.html">약수사 소개</a>
+        <ul class="sub">
+          <li><a href="about.html#greeting">인사말</a></li>
+          <li><a href="about.html#history">연혁</a></li>
+          <li><a href="about.html#tour">경내 둘러보기</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html#seasons">사계절</a></li>
+      <li><a href="prayer.html">법회·기도</a>
+        <ul class="sub">
+          <li><a href="prayer.html#dharma">정기 법회</a></li>
+          <li><a href="prayer.html#prayer">기도 안내</a></li>
+          <li><a href="prayer.html#lantern">연등·불사</a></li>
+        </ul>
+      </li>
+      <li><a href="news.html" aria-current="page">소식</a>
+        <ul class="sub">
+          <li><a href="news.html#schedule">이달의 일정</a></li>
+          <li><a href="news.html#notice">공지사항</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html#visit">오시는 길</a></li>
+    </ul>
+  </div>
+</header>
+<div class="page-head"><img src="img/head-news.jpg" alt=""><div class="wrap"><h1>소식</h1><p>이달의 일정과 공지</p></div></div>
+<main class="wrap">
+  <nav class="subnav" aria-label="하위 메뉴"><a href="#schedule">이달의 일정</a><a href="#notice">공지사항</a></nav>
+
+  <section class="block" id="schedule">
+    <p class="label">이달의 일정</p>
+    <h2>2026년 11월<span class="draft">예시</span></h2>
+    <ul class="list">
+      <li><span>초하루 법회</span><time>11월 9일 (월)</time></li>
+      <li><span>지장재일</span><time>11월 26일 (목)</time></li>
+    </ul>
+  </section>
+  <section class="block" id="notice">
+    <p class="label">공지사항</p>
+    <h2>알려드립니다<span class="draft">예시</span></h2>
+    <ul class="list">
+      <li><span>동지 팥죽 나눔 안내</span><time>2026.11.20</time></li>
+      <li><span>겨울철 경내 안전 안내</span><time>2026.11.10</time></li>
+      <li><span>홈페이지를 새로 열었습니다</span><time>2026.11.01</time></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div><strong>이말산 약수사</strong><br>서울 은평구 진관4로 18-19</div>
+    <div>© 약수사</div>
+  </div>
+</footer>
+<script>
+(function () {
+  var b = document.getElementById('burger'), m = document.getElementById('menu');
+  b.addEventListener('click', function () {
+    var open = m.classList.toggle('open');
+    b.setAttribute('aria-expanded', open); b.textContent = open ? '×' : '☰';
+  });
+  m.addEventListener('click', function (e) { if (e.target.tagName === 'A') { m.classList.remove('open'); b.textContent = '☰'; b.setAttribute('aria-expanded', false); } });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이말산 약수사</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">약수사<small>은평 진관동</small></a>
+    <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu">☰</button>
+    <ul class="menu" id="menu">
+      <li><a href="about.html">약수사 소개</a>
+        <ul class="sub">
+          <li><a href="about.html#greeting">인사말</a></li>
+          <li><a href="about.html#history">연혁</a></li>
+          <li><a href="about.html#tour">경내 둘러보기</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html#seasons">사계절</a></li>
+      <li><a href="prayer.html">법회·기도</a>
+        <ul class="sub">
+          <li><a href="prayer.html#dharma">정기 법회</a></li>
+          <li><a href="prayer.html#prayer">기도 안내</a></li>
+          <li><a href="prayer.html#lantern">연등·불사</a></li>
+        </ul>
+      </li>
+      <li><a href="news.html">소식</a>
+        <ul class="sub">
+          <li><a href="news.html#schedule">이달의 일정</a></li>
+          <li><a href="news.html#notice">공지사항</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html#visit">오시는 길</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="slides" aria-live="off">
+    <img class="slide on" src="img/hero-spring.jpg" alt="소나무와 진달래 너머 파란 하늘 아래 전각" data-season="봄" data-line="소나무 아래 진달래 피는 언덕">
+    <img class="slide" src="img/hero-summer.jpg" alt="짙은 숲과 들꽃 너머의 전각" data-season="여름" data-line="짙은 숲 그늘, 들꽃 피는 마당">
+    <img class="slide" src="img/hero-autumn.jpg" alt="단풍과 은행이 물든 경내" data-season="가을" data-line="단풍과 은행이 물드는 경내">
+    <img class="slide" src="img/hero-winter.jpg" alt="눈 덮인 소나무와 돌계단, 전각" data-season="겨울" data-line="눈 덮인 소나무와 돌계단">
+  </div>
+  <div class="dots" id="dots" role="group" aria-label="계절 사진 선택"></div>
+  <div class="wrap">
+    <p class="where">서울 은평구 진관동 · 이말산</p>
+    <h1>이말산 약수사</h1>
+    <p class="line">도심 곁, 사계절이 머무는 작은 절</p>
+    <p class="season-now"><span class="season-tag" id="seasonTag">봄</span><span id="seasonLine">소나무 아래 진달래 피는 언덕</span></p>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap intro">
+    <div class="text">
+      <p class="label">소개</p>
+      <h2>이말산 자락에서<br>잠시 쉬어 가세요</h2>
+      <p>은평뉴타운 가까이, 이말산 기슭에 자리한 약수사는 돌계단과 꽃밭, 기와 담장이 어우러진 조용한 도량입니다.</p>
+      <p>봄에는 진달래와 벚꽃, 연등이 길을 밝히고, 여름에는 짙은 숲과 들꽃이, 가을에는 단풍과 은행이, 겨울에는 눈 덮인 소나무와 돌계단이 철마다 다른 얼굴로 맞이합니다.</p>
+      <p>누구나 편하게 들러 마음을 내려놓고 갈 수 있습니다.</p>
+    </div>
+    <figure>
+      <img src="img/intro.jpg" alt="파란 하늘 아래 연등과 꽃이 어우러진 봄날의 경내">
+    </figure>
+  </div>
+</section>
+
+<section class="seasons" id="seasons">
+  <div class="wrap">
+    <p class="label">사계절</p>
+    <h2>철마다 다른 약수사</h2>
+    <p class="lead">사진을 누르면 크게 볼 수 있습니다.</p>
+
+    <div class="season">
+      <div class="season-head"><h3>봄</h3><span>진달래 · 벚꽃 · 연등</span></div>
+      <div class="grid">
+        <button class="wide" data-src="img/spring-lanterns-hall.jpg"><img src="img/spring-lanterns-hall.jpg" alt="연등이 걸린 봄날의 전각과 벚꽃" loading="lazy"></button>
+        <button data-src="img/spring-azalea.jpg"><img src="img/spring-azalea.jpg" alt="소나무 아래 활짝 핀 진달래" loading="lazy"></button>
+        <button data-src="img/spring-cherry-road.jpg"><img src="img/spring-cherry-road.jpg" alt="연등이 걸린 벚꽃길" loading="lazy"></button>
+        <button class="wide" data-src="img/spring-blossom-wall.jpg"><img src="img/spring-blossom-wall.jpg" alt="기와 담장 위로 흐드러진 흰 꽃" loading="lazy"></button>
+        <button data-src="img/spring-garden.jpg"><img src="img/spring-garden.jpg" alt="꽃밭과 돌계단 너머 진달래 핀 전각" loading="lazy"></button>
+        <button data-src="img/spring-lanterns.jpg"><img src="img/spring-lanterns.jpg" alt="연등이 걸린 오르는 길과 벚꽃" loading="lazy"></button>
+      </div>
+    </div>
+
+    <div class="season">
+      <div class="season-head"><h3>여름</h3><span>장미 · 원추리 · 꽃담 · 짙은 숲</span></div>
+      <div class="grid">
+        <button class="wide" data-src="img/hero-summer.jpg"><img src="img/hero-summer.jpg" alt="짙은 숲과 들꽃 너머의 전각" loading="lazy"></button>
+        <button data-src="img/summer-roses.jpg"><img src="img/summer-roses.jpg" alt="파란 하늘 아래 붉은 장미" loading="lazy"></button>
+        <button data-src="img/summer-roses-lanterns.jpg"><img src="img/summer-roses-lanterns.jpg" alt="연등 아래 핀 장미" loading="lazy"></button>
+        <button data-src="img/summer-daisy-hall.jpg"><img src="img/summer-daisy-hall.jpg" alt="흰 들꽃이 핀 비탈 위의 전각" loading="lazy"></button>
+        <button data-src="img/summer-flower-wall.jpg"><img src="img/summer-flower-wall.jpg" alt="분홍 꽃이 핀 기와 담장 아래" loading="lazy"></button>
+        <button data-src="img/summer-daylily-hall.jpg"><img src="img/summer-daylily-hall.jpg" alt="원추리꽃 너머로 보이는 전각" loading="lazy"></button>
+        <button data-src="img/summer-daisy-stairs.jpg"><img src="img/summer-daisy-stairs.jpg" alt="흰 꽃이 가득 핀 돌계단과 사진 찍는 방문객" loading="lazy"></button>
+      </div>
+    </div>
+
+    <div class="season">
+      <div class="season-head"><h3>가을</h3><span>단풍 · 은행 · 감나무 · 석탑</span></div>
+      <div class="grid">
+        <button class="wide" data-src="img/hero-autumn.jpg"><img src="img/hero-autumn.jpg" alt="단풍과 은행이 물든 경내" loading="lazy"></button>
+        <button data-src="img/autumn-maple-tree.jpg"><img src="img/autumn-maple-tree.jpg" alt="붉은 잎이 마당을 덮은 단풍나무" loading="lazy"></button>
+        <button data-src="img/autumn-pagoda.jpg"><img src="img/autumn-pagoda.jpg" alt="단풍 아래 석탑" loading="lazy"></button>
+        <button data-src="img/autumn-maple-ginkgo.jpg"><img src="img/autumn-maple-ginkgo.jpg" alt="단풍 사이로 노랗게 선 은행나무" loading="lazy"></button>
+        <button data-src="img/autumn-ginkgo.jpg"><img src="img/autumn-ginkgo.jpg" alt="은행나무와 한련화 핀 화단" loading="lazy"></button>
+        <button data-src="img/autumn-hall.jpg"><img src="img/autumn-hall.jpg" alt="단풍에 둘러싸인 전각" loading="lazy"></button>
+        <button data-src="img/autumn-persimmon.jpg"><img src="img/autumn-persimmon.jpg" alt="감이 주렁주렁 열린 감나무" loading="lazy"></button>
+      </div>
+    </div>
+
+    <div class="season">
+      <div class="season-head"><h3>겨울</h3><span>눈 덮인 소나무와 돌계단 · 장독대</span></div>
+      <div class="grid">
+        <button class="wide" data-src="img/winter-path.jpg"><img src="img/winter-path.jpg" alt="눈 덮인 경내와 오르는 길" loading="lazy"></button>
+        <button data-src="img/winter-pine.jpg"><img src="img/winter-pine.jpg" alt="눈 쌓인 소나무와 전각" loading="lazy"></button>
+        <button data-src="img/winter-stairs.jpg"><img src="img/winter-stairs.jpg" alt="눈 덮인 돌계단과 소나무" loading="lazy"></button>
+        <button class="wide" data-src="img/winter-hall-banner.jpg"><img src="img/winter-hall-banner.jpg" alt="눈 내린 전각과 오르는 길" loading="lazy"></button>
+        <button data-src="img/winter-jars.jpg"><img src="img/winter-jars.jpg" alt="눈이 소복이 쌓인 장독대" loading="lazy"></button>
+        <button data-src="img/winter-stairs-snow.jpg"><img src="img/winter-stairs-snow.jpg" alt="눈꽃 핀 소나무와 돌계단" loading="lazy"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flowers" id="flowers">
+  <div class="wrap">
+    <p class="label">경내의 꽃</p>
+    <h2>철 따라 피는 꽃</h2>
+    <p class="lead">이른 봄 복수초부터 초가을 추명국까지, 약수사 경내에서 만나는 꽃들입니다.</p>
+    <div class="grid flower-grid">
+        <button data-src="img/flower-boksucho.jpg"><img src="img/flower-boksucho.jpg" alt="노란 복수초" loading="lazy"><span class="fname"><b>복수초</b>이른 봄</span></button>
+        <button data-src="img/flower-peony.jpg"><img src="img/flower-peony.jpg" alt="분홍 작약" loading="lazy"><span class="fname"><b>작약</b>늦봄</span></button>
+        <button data-src="img/flower-clematis.jpg"><img src="img/flower-clematis.jpg" alt="보랏빛 클레마티스" loading="lazy"><span class="fname"><b>클레마티스</b>초여름</span></button>
+        <button data-src="img/flower-honeysuckle.jpg"><img src="img/flower-honeysuckle.jpg" alt="붉은인동 꽃" loading="lazy"><span class="fname"><b>붉은인동</b>초여름</span></button>
+        <button data-src="img/summer-hollyhock.jpg"><img src="img/summer-hollyhock.jpg" alt="접시꽃이 핀 꽃밭" loading="lazy"><span class="fname"><b>접시꽃</b>여름</span></button>
+        <button data-src="img/flower-zinnia.jpg"><img src="img/flower-zinnia.jpg" alt="백일홍과 호랑나비" loading="lazy"><span class="fname"><b>백일홍</b>여름</span></button>
+        <button data-src="img/flower-nasturtium.jpg"><img src="img/flower-nasturtium.jpg" alt="주황·노랑 한련화" loading="lazy"><span class="fname"><b>한련화</b>여름~가을</span></button>
+        <button data-src="img/flower-anemone.jpg"><img src="img/flower-anemone.jpg" alt="분홍 추명국" loading="lazy"><span class="fname"><b>추명국</b>초가을</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-label="연등">
+  <img src="img/band-lanterns.jpg" alt="오색 연등이 걸린 전각과 경내" loading="lazy">
+  <div class="wrap">
+    <p>부처님오신날,<br>약수사 오르는 길에 연등이 불을 밝힙니다.</p>
+  </div>
+</section>
+
+<section id="info">
+  <div class="wrap">
+    <p class="label">법회 안내</p>
+    <h2>정기 법회<span class="draft">예시 일정, 실제로 교체</span></h2>
+    <div class="cards">
+      <div class="card"><span class="day">매월 음력 1일</span><h3>초하루 법회</h3><p>시간 확인 후 기재</p></div>
+      <div class="card"><span class="day">매월 음력 15일</span><h3>보름 법회</h3><p>시간 확인 후 기재</p></div>
+      <div class="card"><span class="day">매월 음력 18일</span><h3>지장재일</h3><p>시간 확인 후 기재</p></div>
+      <div class="card"><span class="day">음력 4월 8일</span><h3>부처님오신날</h3><p>연등 접수는 종무소로 문의</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit" style="padding-top:0">
+  <div class="wrap visit">
+    <div>
+      <p class="label">오시는 길</p>
+      <h2>약수사 찾아오기</h2>
+      <dl>
+        <dt>주소</dt><dd>서울 은평구 진관4로 18-19</dd>
+        <dt>전화</dt><dd>02-000-0000 <span class="draft">교체</span></dd>
+        <dt>대중교통</dt><dd>3호선 구파발역에서 도보 <span class="draft">확인 필요</span></dd>
+        <dt>주차</dt><dd>주차 가능 여부 기재 <span class="draft">확인 필요</span></dd>
+      </dl>
+      <a class="btn" href="https://map.naver.com/p/entry/place/18693854" target="_blank" rel="noopener">네이버 지도에서 보기 →</a>
+    </div>
+    <figure>
+      <img src="img/visit.jpg" alt="연등이 걸린 전각과 벚꽃" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong>이말산 약수사</strong><br>서울 은평구 진관4로 18-19</div>
+    <div>© 약수사</div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <button class="x" id="lbClose" aria-label="닫기">×</button>
+  <button class="prev" id="lbPrev" aria-label="이전 사진">‹</button>
+  <img id="lbImg" alt="">
+  <button class="next" id="lbNext" aria-label="다음 사진">›</button>
+</div>
+
+<script>
+(function () {
+  var slides = document.querySelectorAll('.hero .slide'), dots = document.getElementById('dots'),
+      tag = document.getElementById('seasonTag'), line = document.getElementById('seasonLine'), cur = 0, timer = null;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  slides.forEach(function (s, i) {
+    var b = document.createElement('button');
+    b.textContent = s.dataset.season;
+    b.setAttribute('aria-label', s.dataset.season + ' 사진 보기');
+    b.addEventListener('click', function () { go(i); start(); });
+    dots.appendChild(b);
+  });
+  function go(i) {
+    slides[cur].classList.remove('on'); dots.children[cur].classList.remove('on');
+    cur = (i + slides.length) % slides.length;
+    slides[cur].classList.add('on'); dots.children[cur].classList.add('on');
+    tag.textContent = slides[cur].dataset.season;
+    line.textContent = slides[cur].dataset.line;
+  }
+  function start() { clearInterval(timer); if (!reduce) timer = setInterval(function () { go(cur + 1); }, 5000); }
+  dots.children[0].classList.add('on');
+  start();
+})();
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('.grid button'));
+  var lb = document.getElementById('lb'), img = document.getElementById('lbImg'), idx = 0;
+  function show(i) {
+    idx = (i + items.length) % items.length;
+    img.src = items[idx].dataset.src;
+    img.alt = items[idx].querySelector('img').alt;
+  }
+  items.forEach(function (b, i) { b.addEventListener('click', function () { show(i); lb.classList.add('open'); }); });
+  function close() { lb.classList.remove('open'); }
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+  document.getElementById('lbNext').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+})();
+</script>
+<script>
+(function () {
+  var b = document.getElementById('burger'), m = document.getElementById('menu');
+  b.addEventListener('click', function () {
+    var open = m.classList.toggle('open');
+    b.setAttribute('aria-expanded', open); b.textContent = open ? '×' : '☰';
+  });
+  m.addEventListener('click', function (e) { if (e.target.tagName === 'A') { m.classList.remove('open'); b.textContent = '☰'; b.setAttribute('aria-expanded', false); } });
+})();
+</script>
+</body>
+</html>

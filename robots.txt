@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://voyagebyjun.github.io/yaksusa-site/sitemap.xml

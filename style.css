@@ -165,6 +165,7 @@ dd { margin: 0; }
 .tour figure { margin: 0; }
 .tour .ph img { aspect-ratio: 4/5; }
 .tour figcaption { margin-top: 10px; }
+.tour.gallery { gap: 10px; } /* 이름·설명 없이 사진만 */
 .tour figcaption b { font-family: var(--display); font-size: 19px; display: block; }
 .tour figcaption span { color: var(--muted); font-size: 15px; }
 

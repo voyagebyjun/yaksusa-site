@@ -9,7 +9,7 @@
   if (!connected && !demo) return;
 
   var $ = function (id) { return document.getElementById(id); };
-  if (!['serviceCards', 'dharmaList', 'prayerList', 'scheduleList', 'noticeList'].some($)) return;
+  if (!['serviceCards', 'dharmaList', 'prayerList', 'scheduleList', 'noticeList'].some($) && !document.querySelector('[data-photos]')) return;
 
   function rowsOf(table) {
     if (demo) return Promise.resolve(window.YaksusaDemo.load()[table].slice());
@@ -118,6 +118,62 @@
         d.append(s, body);
         if (i === 0 && r.pinned) d.open = true;
         box.append(d);
+      });
+    }).catch(function () {});
+  }
+
+  /* 사진: 관리자 페이지 사진 탭에서 정한 대로 */
+  var photoBoxes = document.querySelectorAll('[data-photos]');
+  if (photoBoxes.length) {
+    rowsOf('photos').then(function (rows) {
+      if (!rows.length) return; // 아직 사진 목록이 없으면 HTML 그대로
+      rows.sort(by('sort', 'id'));
+      var of = function (sec) { return rows.filter(function (r) { return r.section === sec; }); };
+      function ph(r) {
+        var b = el('button', 'ph' + (r.wide ? ' wide' : ''));
+        b.type = 'button';
+        b.dataset.full = r.src;
+        var im = el('img');
+        im.src = r.thumb || r.src; im.alt = r.alt || ''; im.loading = 'lazy'; im.decoding = 'async';
+        b.append(im);
+        return b;
+      }
+      photoBoxes.forEach(function (box) {
+        var sec = box.dataset.photos, list = of(sec);
+        if (sec === 'hero') {
+          if (!list.length) return; // 첫 화면은 비워 두지 않음
+          box.replaceChildren();
+          list.forEach(function (r, i) {
+            var im = el('img', 'slide' + (i === 0 ? ' on' : ''));
+            var set = r.thumb && r.thumb !== r.src ? r.thumb + ' 800w, ' + r.src + ' 1600w' : '';
+            if (i === 0) { im.src = r.src; if (set) im.srcset = set; }
+            else { im.dataset.src = r.src; if (set) im.dataset.srcset = set; }
+            im.sizes = '100vw';
+            im.alt = r.alt || '';
+            im.dataset.season = r.sub || '';
+            im.dataset.line = r.caption || '';
+            box.append(im);
+          });
+          if (window.yaksusaInitHero) window.yaksusaInitHero();
+          return;
+        }
+        box.replaceChildren();
+        list.forEach(function (r) {
+          var b = ph(r);
+          if (sec === 'flowers') {
+            var n = el('span', 'fname');
+            n.append(el('b', null, r.caption), document.createTextNode(r.sub || ''));
+            b.append(n);
+            box.append(b);
+          } else if (sec === 'events') {
+            var f = el('figure'), c = el('figcaption');
+            c.append(el('b', null, r.caption), el('span', null, r.sub || ''));
+            f.append(b, c);
+            box.append(f);
+          } else {
+            box.append(b);
+          }
+        });
       });
     }).catch(function () {});
   }

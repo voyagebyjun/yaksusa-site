@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261212">
+<link rel="stylesheet" href="style.css?v=20261212b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -46,10 +46,11 @@
   "hasMap": "https://map.naver.com/p/entry/place/18693854"
 }
 </script>
-<script src="main.js?v=20261212" defer></script>
-<script src="config.js?v=20261212" defer></script>
-<script src="demo-data.js?v=20261212" defer></script>
-<script src="content.js?v=20261212" defer></script>
+<script src="main.js?v=20261212b" defer></script>
+<script src="config.js?v=20261212b" defer></script>
+<script src="photo-seed.js?v=20261212b" defer></script>
+<script src="demo-data.js?v=20261212b" defer></script>
+<script src="content.js?v=20261212b" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">본문 바로가기</a>
@@ -87,7 +88,7 @@
 </header>
 <main id="content">
 <div class="hero" id="top">
-  <div class="slides">
+  <div class="slides" data-photos="hero">
     <img class="slide on" src="img/hero-spring.jpg" srcset="img/thumb/hero-spring.jpg 800w, img/hero-spring.jpg 1600w" sizes="100vw" alt="소나무와 진달래 너머 파란 하늘 아래 전각" fetchpriority="high" data-season="봄" data-line="소나무 아래 진달래 피는 언덕">
     <img class="slide" data-src="img/hero-summer.jpg" data-srcset="img/thumb/hero-summer.jpg 800w, img/hero-summer.jpg 1600w" sizes="100vw" alt="짙은 숲과 들꽃 너머의 전각" data-season="여름" data-line="짙은 숲 그늘, 들꽃 피는 마당">
     <img class="slide" data-src="img/hero-autumn.jpg" data-srcset="img/thumb/hero-autumn.jpg 800w, img/hero-autumn.jpg 1600w" sizes="100vw" alt="단풍과 은행이 물든 경내" data-season="가을" data-line="단풍과 은행이 물드는 경내">
@@ -127,7 +128,7 @@
 
 <div class="season">
   <div class="season-head"><h3>봄</h3><span>진달래 · 벚꽃 · 연등</span></div>
-  <div class="grid">
+  <div class="grid" data-photos="spring">
     <button type="button" class="ph wide" data-full="img/spring-lanterns-hall.jpg"><img src="img/thumb/spring-lanterns-hall.jpg" alt="연등이 걸린 봄날의 전각과 벚꽃" loading="lazy" decoding="async" width="800" height="600"></button>
           <button type="button" class="ph" data-full="img/spring-azalea.jpg"><img src="img/thumb/spring-azalea.jpg" alt="소나무 아래 활짝 핀 진달래" loading="lazy" decoding="async" width="600" height="800"></button>
           <button type="button" class="ph" data-full="img/spring-cherry-road.jpg"><img src="img/thumb/spring-cherry-road.jpg" alt="연등이 걸린 벚꽃길" loading="lazy" decoding="async" width="600" height="800"></button>
@@ -139,7 +140,7 @@
 
 <div class="season">
   <div class="season-head"><h3>여름</h3><span>장미 · 원추리 · 꽃담 · 짙은 숲</span></div>
-  <div class="grid">
+  <div class="grid" data-photos="summer">
     <button type="button" class="ph wide" data-full="img/hero-summer.jpg"><img src="img/thumb/hero-summer.jpg" alt="짙은 숲과 들꽃 너머의 전각" loading="lazy" decoding="async" width="800" height="600"></button>
           <button type="button" class="ph" data-full="img/summer-roses.jpg"><img src="img/thumb/summer-roses.jpg" alt="파란 하늘 아래 붉은 장미" loading="lazy" decoding="async" width="600" height="800"></button>
           <button type="button" class="ph" data-full="img/summer-roses-lanterns.jpg"><img src="img/thumb/summer-roses-lanterns.jpg" alt="연등 아래 핀 장미" loading="lazy" decoding="async" width="600" height="800"></button>
@@ -152,7 +153,7 @@
 
 <div class="season">
   <div class="season-head"><h3>가을</h3><span>단풍 · 은행 · 감나무 · 석탑</span></div>
-  <div class="grid">
+  <div class="grid" data-photos="autumn">
     <button type="button" class="ph wide" data-full="img/hero-autumn.jpg"><img src="img/thumb/hero-autumn.jpg" alt="단풍과 은행이 물든 경내" loading="lazy" decoding="async" width="800" height="600"></button>
           <button type="button" class="ph" data-full="img/autumn-maple-tree.jpg"><img src="img/thumb/autumn-maple-tree.jpg" alt="붉은 잎이 마당을 덮은 단풍나무" loading="lazy" decoding="async" width="600" height="800"></button>
           <button type="button" class="ph" data-full="img/autumn-pagoda.jpg"><img src="img/thumb/autumn-pagoda.jpg" alt="단풍 아래 석탑" loading="lazy" decoding="async" width="600" height="800"></button>
@@ -165,7 +166,7 @@
 
 <div class="season">
   <div class="season-head"><h3>겨울</h3><span>눈 덮인 소나무와 돌계단 · 장독대</span></div>
-  <div class="grid">
+  <div class="grid" data-photos="winter">
     <button type="button" class="ph wide" data-full="img/winter-path.jpg"><img src="img/thumb/winter-path.jpg" alt="눈 덮인 경내와 오르는 길" loading="lazy" decoding="async" width="800" height="600"></button>
           <button type="button" class="ph" data-full="img/winter-pine.jpg"><img src="img/thumb/winter-pine.jpg" alt="눈 쌓인 소나무와 전각" loading="lazy" decoding="async" width="600" height="800"></button>
           <button type="button" class="ph" data-full="img/winter-jars.jpg"><img src="img/thumb/winter-jars.jpg" alt="눈이 소복이 쌓인 장독대" loading="lazy" decoding="async" width="600" height="800"></button>
@@ -181,7 +182,7 @@
     <p class="label">경내의 꽃</p>
     <h2>철 따라 피는 꽃</h2>
     <p class="lead">이른 봄 복수초부터 초가을 추명국까지, 약수사 경내에서 만나는 꽃들입니다.</p>
-    <div class="grid flower-grid">
+    <div class="grid flower-grid" data-photos="flowers">
       <button type="button" class="ph" data-full="img/flower-boksucho.jpg"><img src="img/thumb/flower-boksucho.jpg" alt="노란 복수초" loading="lazy" decoding="async" width="540" height="720"><span class="fname"><b>복수초</b>이른 봄</span></button>
       <button type="button" class="ph" data-full="img/flower-peony.jpg"><img src="img/thumb/flower-peony.jpg" alt="분홍 작약" loading="lazy" decoding="async" width="600" height="800"><span class="fname"><b>작약</b>늦봄</span></button>
       <button type="button" class="ph" data-full="img/flower-clematis.jpg"><img src="img/thumb/flower-clematis.jpg" alt="보랏빛 클레마티스" loading="lazy" decoding="async" width="600" height="800"><span class="fname"><b>클레마티스</b>초여름</span></button>

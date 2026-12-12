@@ -9,11 +9,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261212">
-<link rel="stylesheet" href="admin.css?v=20261212">
-<script src="config.js?v=20261212"></script>
-<script src="demo-data.js?v=20261212"></script>
-<script type="module" src="admin.js?v=20261212"></script>
+<link rel="stylesheet" href="style.css?v=20261212b">
+<link rel="stylesheet" href="admin.css?v=20261212b">
+<script src="config.js?v=20261212b"></script>
+<script src="photo-seed.js?v=20261212b"></script>
+<script src="demo-data.js?v=20261212b"></script>
+<script type="module" src="admin.js?v=20261212b"></script>
 </head>
 <body class="admin">
 <header class="top">
@@ -49,8 +50,10 @@
       <button type="button" role="tab" data-tab="notices" aria-selected="true">공지사항</button>
       <button type="button" role="tab" data-tab="events" aria-selected="false">일정</button>
       <button type="button" role="tab" data-tab="services" aria-selected="false">법회·기도</button>
+      <button type="button" role="tab" data-tab="photos" aria-selected="false">사진</button>
     </nav>
     <p class="hint" id="tabHint"></p>
+    <div class="filter" id="filterBox" hidden></div>
 
     <form class="editor" id="editor">
       <h2 id="editorTitle">새로 쓰기</h2>

@@ -47,6 +47,8 @@
 }
 </script>
 <script src="main.js" defer></script>
+<script src="config.js" defer></script>
+<script src="content.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">본문 바로가기</a>
@@ -202,7 +204,7 @@
   <div class="wrap">
     <p class="label">법회 안내</p>
     <h2>정기 법회<span class="draft">예시 일정, 실제로 교체</span></h2>
-    <div class="cards">
+    <div class="cards" id="serviceCards">
       <div class="card"><span class="day">매월 음력 1일</span><h3>초하루 법회</h3><p>시간 확인 후 기재</p></div>
       <div class="card"><span class="day">매월 음력 15일</span><h3>보름 법회</h3><p>시간 확인 후 기재</p></div>
       <div class="card"><span class="day">매월 음력 18일</span><h3>지장재일</h3><p>시간 확인 후 기재</p></div>
@@ -219,8 +221,8 @@
       <dl>
         <dt>주소</dt><dd>서울 은평구 진관4로 18-19 <button type="button" class="copy" data-copy="서울 은평구 진관4로 18-19">주소 복사</button></dd>
         <dt>전화</dt><dd><a class="tel" href="tel:02-359-9176">02-359-9176</a></dd>
-        <dt>대중교통</dt><dd>3호선 구파발역에서 도보 <span class="draft">확인 필요</span></dd>
-        <dt>주차</dt><dd>주차 가능 여부 기재 <span class="draft">확인 필요</span></dd>
+        <dt>대중교통</dt><dd>3호선 구파발역에서 도보 5분</dd>
+        <dt>주차</dt><dd>주차 가능</dd>
       </dl>
       <div class="btns">
         <a class="btn" href="https://map.naver.com/p/entry/place/18693854" target="_blank" rel="noopener">네이버 지도 →</a>

@@ -1,0 +1,111 @@
+/* 관리자 페이지에서 입력한 내용(Supabase)을 홈페이지에 채운다.
+   연결 정보가 없거나 불러오기에 실패하면 HTML에 적힌 기본 내용이 그대로 보인다. */
+(function () {
+  'use strict';
+  var cfg = window.YAKSUSA_CONFIG || {};
+  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) return;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var targets = ['serviceCards', 'dharmaList', 'prayerList', 'scheduleList', 'noticeList'].filter($);
+  if (!targets.length) return;
+
+  function get(path) {
+    return fetch(cfg.supabaseUrl.replace(/\/$/, '') + '/rest/v1/' + path, {
+      headers: { apikey: cfg.supabaseAnonKey, Authorization: 'Bearer ' + cfg.supabaseAnonKey }
+    }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function clearDraft(node) {
+    var sec = node.closest('section');
+    var d = sec && sec.querySelector('h2 .draft');
+    if (d) d.remove();
+  }
+  function emptyRow(list, text) {
+    var li = el('li');
+    li.append(el('span', 'meta', text));
+    list.append(li);
+  }
+  var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 한국 날짜
+  var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+  function md(d) {
+    var p = d.split('-').map(Number), w = new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay();
+    return p[1] + '월 ' + p[2] + '일 (' + WEEK[w] + ')';
+  }
+
+  /* 법회·기도 */
+  if ($('serviceCards') || $('dharmaList') || $('prayerList')) {
+    get('services?select=*&order=sort.asc,id.asc').then(function (rows) {
+      var cards = $('serviceCards');
+      if (cards) {
+        var home = rows.filter(function (r) { return r.kind === '법회' && r.show_home; });
+        if (home.length) {
+          cards.replaceChildren();
+          home.forEach(function (r) {
+            var c = el('div', 'card');
+            c.append(el('span', 'day', r.day_text), el('h3', null, r.name), el('p', null, r.time_text || '시간은 종무소로 문의'));
+            cards.append(c);
+          });
+          clearDraft(cards);
+        }
+      }
+      [['dharmaList', '법회'], ['prayerList', '기도']].forEach(function (pair) {
+        var list = $(pair[0]);
+        if (!list) return;
+        var mine = rows.filter(function (r) { return r.kind === pair[1]; });
+        if (!mine.length) return;
+        list.replaceChildren();
+        mine.forEach(function (r) {
+          var li = el('li');
+          li.append(el('span', null, r.name), el('span', 'meta', [r.day_text, r.time_text].filter(Boolean).join(' · ')));
+          list.append(li);
+        });
+        clearDraft(list);
+      });
+    }).catch(function () {});
+  }
+
+  /* 일정: 오늘 이후 */
+  if ($('scheduleList')) {
+    get('events?select=*&event_date=gte.' + today + '&order=event_date.asc&limit=30').then(function (rows) {
+      var list = $('scheduleList');
+      list.replaceChildren();
+      if ($('scheduleTitle')) $('scheduleTitle').textContent = '다가오는 일정';
+      if (!rows.length) emptyRow(list, '등록된 일정이 없습니다.');
+      rows.forEach(function (r) {
+        var li = el('li'), name = el('span', null, r.title);
+        if (r.note) name.append(el('span', 'meta', ' · ' + r.note));
+        var t = el('time', null, md(r.event_date));
+        t.dateTime = r.event_date;
+        li.append(name, t);
+        list.append(li);
+      });
+    }).catch(function () {});
+  }
+
+  /* 공지사항 */
+  if ($('noticeList')) {
+    get('notices?select=*&order=pinned.desc,posted_on.desc,id.desc&limit=50').then(function (rows) {
+      var box = $('noticeList');
+      box.replaceChildren();
+      clearDraft(box);
+      if (!rows.length) { box.append(el('p', 'lead', '등록된 공지가 없습니다.')); return; }
+      rows.forEach(function (r, i) {
+        var d = el('details', 'notice'), s = el('summary'), title = el('span', null, r.title);
+        if (r.pinned) title.prepend(el('em', 'pin', '중요'));
+        var t = el('time', null, r.posted_on.replaceAll('-', '.'));
+        t.dateTime = r.posted_on;
+        s.append(title, t);
+        var body = el('div', 'notice-body');
+        (r.body || '').split(/\n+/).filter(function (x) { return x.trim(); }).forEach(function (p) { body.append(el('p', null, p)); });
+        d.append(s, body);
+        if (i === 0 && r.pinned) d.open = true;
+        box.append(d);
+      });
+    }).catch(function () {});
+  }
+})();

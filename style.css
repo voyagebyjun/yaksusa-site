@@ -260,3 +260,4 @@ footer a { color: inherit; }
 @media (max-width: 360px) {
   .cards, .tour { grid-template-columns: 1fr; }
 }
+.pin { font-style: normal; font-size: 12px; background: var(--pine); color: #fff; border-radius: 4px; padding: 1px 6px; margin-right: 8px; vertical-align: 1px; }

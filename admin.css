@@ -1,0 +1,43 @@
+/* 관리자 페이지 */
+body.admin { background: #fff; }
+.admin main { max-width: 760px; padding-top: 40px; padding-bottom: 80px; }
+.admin h1 { font-size: 28px; margin-bottom: 24px; }
+.admin h2 { font-size: 21px; }
+.who { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+.btn-small { padding: 5px 12px; font-size: 13px; border: 1px solid var(--line); border-radius: 999px; background: #fff; cursor: pointer; color: var(--ink); }
+.btn-small:hover { border-color: var(--pine); color: var(--pine); }
+.btn-small.danger:hover { border-color: #b3261e; color: #b3261e; }
+.admin .btn { cursor: pointer; }
+.msg { padding: 16px 18px; background: #fff3cd; border-radius: 4px; }
+
+.login { max-width: 360px; margin: 40px auto; display: flex; flex-direction: column; gap: 14px; }
+.admin label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
+.admin input[type=text], .admin input[type=email], .admin input[type=password], .admin input[type=date], .admin input[type=number], .admin select, .admin textarea {
+  font: inherit; font-size: 16px; color: var(--ink); padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; background: #fff; width: 100%;
+}
+.admin textarea { min-height: 160px; resize: vertical; line-height: 1.6; }
+.admin input:focus, .admin select:focus, .admin textarea:focus { outline: 2px solid var(--pine); outline-offset: 0; border-color: var(--pine); }
+.admin label.check { flex-direction: row; align-items: center; gap: 8px; color: var(--ink); }
+.admin label.check input { width: 18px; height: 18px; }
+.err { color: #b3261e; font-size: 14px; margin: 0; min-height: 1.4em; }
+.ok { color: var(--pine); font-size: 14px; }
+
+.tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.tabs button { padding: 10px 16px; border: 0; background: none; cursor: pointer; font-size: 16px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs button[aria-selected=true] { color: var(--ink); border-bottom-color: var(--pine); font-weight: 700; }
+.hint { color: var(--muted); font-size: 14px; margin: 8px 0 24px; }
+
+.editor { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.editor.editing { border-color: var(--pine); }
+#fields { display: flex; flex-direction: column; gap: 14px; }
+.editor .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.list-title { margin: 40px 0 12px; }
+.items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.items li { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.items .main { flex: 1; min-width: 0; }
+.items .main b { display: block; font-weight: 500; }
+.items .main small { color: var(--muted); font-size: 13px; }
+.items .acts { display: flex; gap: 6px; flex: none; }
+.items .empty { color: var(--muted); }
+.tag { display: inline-block; font-size: 12px; background: var(--pine-soft); color: var(--pine); border-radius: 4px; padding: 0 6px; margin-right: 6px; vertical-align: 1px; }

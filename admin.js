@@ -1,14 +1,69 @@
 /* 약수사 관리자 페이지: 로그인 후 공지사항·일정·법회 내용을 쓰고 고치고 지운다 */
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
 const $ = (id) => document.getElementById(id);
 const cfg = window.YAKSUSA_CONFIG || {};
+const connected = !!(cfg.supabaseUrl && cfg.supabaseAnonKey);
 
-if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
-  $('setupMsg').hidden = false;
-  throw new Error('config.js 에 Supabase 정보가 없습니다');
+/* 체험 모드: Supabase 대신 이 브라우저에만 저장하는 흉내 클라이언트 */
+function demoClient() {
+  const D = window.YaksusaDemo;
+  const done = (v) => ({ then: (ok) => Promise.resolve(v).then(ok) });
+  const table = (t) => ({
+    select() {
+      const sorts = []; let lim = Infinity;
+      const q = {
+        order(col, o) { sorts.push([col, o && o.ascending]); return q; },
+        limit(n) { lim = n; return q; },
+        then(ok) {
+          if (t === 'admins') return Promise.resolve({ data: [{ email: '체험' }], error: null }).then(ok);
+          const rows = D.load()[t].slice();
+          rows.sort((a, b) => {
+            for (const [c, asc] of sorts) {
+              const x = a[c], y = b[c];
+              if (x === y) continue;
+              return (x > y ? 1 : -1) * (asc ? 1 : -1);
+            }
+            return 0;
+          });
+          return Promise.resolve({ data: rows.slice(0, lim), error: null }).then(ok);
+        },
+      };
+      return q;
+    },
+    insert(row) {
+      const d = D.load(); d[t].push(Object.assign({ id: d.nextId++ }, row)); D.save(d);
+      return done({ error: null });
+    },
+    update(row) {
+      return { eq: (_, id) => { const d = D.load(); const r = d[t].find((x) => x.id === id); Object.assign(r, row); D.save(d); return done({ error: null }); } };
+    },
+    delete() {
+      return { eq: (_, id) => { const d = D.load(); d[t] = d[t].filter((x) => x.id !== id); D.save(d); return done({ error: null }); } };
+    },
+  });
+  return {
+    from: table,
+    auth: {
+      getSession: async () => ({ data: { session: D.active() ? { user: { email: '체험 모드' } } : null } }),
+      signOut: async () => {},
+      signInWithPassword: async () => ({ error: { message: 'demo' } }),
+    },
+  };
 }
-const sb = createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+
+let sb;
+if (connected) {
+  const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+  sb = createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+} else {
+  sb = demoClient();
+  $('setupMsg').hidden = false;
+  $('demoBox').hidden = false;
+  $('demoStartBtn').addEventListener('click', () => { window.YaksusaDemo.load(); refreshSession(); });
+  $('demoReset').addEventListener('click', () => {
+    if (!confirm('체험하면서 쓴 내용을 모두 지우고 처음 상태로 돌릴까요?')) return;
+    window.YaksusaDemo.clear(); window.YaksusaDemo.load(); openTab(tab);
+  });
+}
 
 const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 한국 날짜
 
@@ -37,7 +92,7 @@ const TABLES = {
   },
   services: {
     hint: '법회·기도 페이지에 보입니다. "첫 화면 카드"를 켜면 첫 페이지 정기 법회 칸에도 나옵니다. 순서는 작은 숫자가 먼저입니다.',
-    order: [['kind', true], ['sort', true]],
+    order: [['kind', false], ['sort', true]],
     fields: [
       { key: 'kind', label: '구분', type: 'select', options: ['법회', '기도'], def: () => '법회' },
       { key: 'name', label: '이름 (예: 초하루 법회)', type: 'text', required: true },
@@ -58,6 +113,7 @@ let rows = [];
 async function refreshSession() {
   const { data: { session } } = await sb.auth.getSession();
   if (!session) {
+    if (!connected) { $('app').hidden = true; $('who').hidden = true; $('demoStart').hidden = false; $('demoOn').hidden = true; $('setupMsg').hidden = false; return; }
     $('login').hidden = false; $('app').hidden = true; $('who').hidden = true;
     return;
   }
@@ -69,6 +125,7 @@ async function refreshSession() {
     $('login').hidden = false; $('app').hidden = true; $('who').hidden = true;
     return;
   }
+  if (!connected) { $('demoStart').hidden = true; $('demoOn').hidden = false; $('setupMsg').hidden = true; $('logout').textContent = '체험 끝내기'; }
   $('whoEmail').textContent = email;
   $('who').hidden = false; $('login').hidden = true; $('app').hidden = false;
   openTab(tab);
@@ -83,7 +140,13 @@ $('login').addEventListener('submit', async (e) => {
   e.target.reset();
   refreshSession();
 });
-$('logout').addEventListener('click', async () => { await sb.auth.signOut(); refreshSession(); });
+$('logout').addEventListener('click', async () => {
+  if (!connected) {
+    if (!confirm('체험을 끝낼까요? 체험하면서 쓴 내용은 지워지고 홈페이지도 원래대로 돌아갑니다.')) return;
+    window.YaksusaDemo.clear();
+  }
+  await sb.auth.signOut(); refreshSession();
+});
 
 /* ── 탭 ── */
 document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => openTab(b.dataset.tab)));

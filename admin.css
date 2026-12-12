@@ -41,3 +41,13 @@ body.admin { background: #fff; }
 .items .acts { display: flex; gap: 6px; flex: none; }
 .items .empty { color: var(--muted); }
 .tag { display: inline-block; font-size: 12px; background: var(--pine-soft); color: var(--pine); border-radius: 4px; padding: 0 6px; margin-right: 6px; vertical-align: 1px; }
+
+/* 체험 모드 */
+.demo h1 { margin-bottom: 12px; }
+.demo #demoStart { text-align: center; padding: 40px 0; }
+.demo #demoStart p { color: var(--muted); margin: 0 0 24px; }
+.demo-on { padding: 12px 16px; background: var(--pine-soft); border-radius: 4px; font-size: 14px; margin: 0 0 24px; }
+.demo-on a { color: var(--pine); }
+.demo-on .btn-small { margin-left: 6px; }
+
+[hidden] { display: none !important; }

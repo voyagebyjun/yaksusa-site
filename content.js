@@ -1,18 +1,32 @@
 /* 관리자 페이지에서 입력한 내용(Supabase)을 홈페이지에 채운다.
-   연결 정보가 없거나 불러오기에 실패하면 HTML에 적힌 기본 내용이 그대로 보인다. */
+   연결 정보가 없거나 불러오기에 실패하면 HTML에 적힌 기본 내용이 그대로 보인다.
+   연결 전 체험 모드(demo-data.js)를 켠 브라우저에서는 체험 내용을 보여 준다. */
 (function () {
   'use strict';
   var cfg = window.YAKSUSA_CONFIG || {};
-  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) return;
+  var connected = !!(cfg.supabaseUrl && cfg.supabaseAnonKey);
+  var demo = !connected && window.YaksusaDemo && window.YaksusaDemo.active();
+  if (!connected && !demo) return;
 
   var $ = function (id) { return document.getElementById(id); };
-  var targets = ['serviceCards', 'dharmaList', 'prayerList', 'scheduleList', 'noticeList'].filter($);
-  if (!targets.length) return;
+  if (!['serviceCards', 'dharmaList', 'prayerList', 'scheduleList', 'noticeList'].some($)) return;
 
-  function get(path) {
-    return fetch(cfg.supabaseUrl.replace(/\/$/, '') + '/rest/v1/' + path, {
+  function rowsOf(table) {
+    if (demo) return Promise.resolve(window.YaksusaDemo.load()[table].slice());
+    return fetch(cfg.supabaseUrl.replace(/\/$/, '') + '/rest/v1/' + table + '?select=*', {
       headers: { apikey: cfg.supabaseAnonKey, Authorization: 'Bearer ' + cfg.supabaseAnonKey }
     }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function by() {
+    var keys = arguments;
+    return function (a, b) {
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i], desc = k[0] === '-', c = desc ? k.slice(1) : k;
+        if (a[c] === b[c]) continue;
+        return (a[c] > b[c] ? 1 : -1) * (desc ? -1 : 1);
+      }
+      return 0;
+    };
   }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -25,11 +39,6 @@
     var d = sec && sec.querySelector('h2 .draft');
     if (d) d.remove();
   }
-  function emptyRow(list, text) {
-    var li = el('li');
-    li.append(el('span', 'meta', text));
-    list.append(li);
-  }
   var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 한국 날짜
   var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
   function md(d) {
@@ -39,7 +48,8 @@
 
   /* 법회·기도 */
   if ($('serviceCards') || $('dharmaList') || $('prayerList')) {
-    get('services?select=*&order=sort.asc,id.asc').then(function (rows) {
+    rowsOf('services').then(function (rows) {
+      rows.sort(by('sort', 'id'));
       var cards = $('serviceCards');
       if (cards) {
         var home = rows.filter(function (r) { return r.kind === '법회' && r.show_home; });
@@ -71,11 +81,13 @@
 
   /* 일정: 오늘 이후 */
   if ($('scheduleList')) {
-    get('events?select=*&event_date=gte.' + today + '&order=event_date.asc&limit=30').then(function (rows) {
+    rowsOf('events').then(function (rows) {
+      rows = rows.filter(function (r) { return r.event_date >= today; }).sort(by('event_date', 'id')).slice(0, 30);
       var list = $('scheduleList');
       list.replaceChildren();
+      clearDraft(list);
       if ($('scheduleTitle')) $('scheduleTitle').textContent = '다가오는 일정';
-      if (!rows.length) emptyRow(list, '등록된 일정이 없습니다.');
+      if (!rows.length) { var li0 = el('li'); li0.append(el('span', 'meta', '등록된 일정이 없습니다.')); list.append(li0); }
       rows.forEach(function (r) {
         var li = el('li'), name = el('span', null, r.title);
         if (r.note) name.append(el('span', 'meta', ' · ' + r.note));
@@ -89,12 +101,13 @@
 
   /* 공지사항 */
   if ($('noticeList')) {
-    get('notices?select=*&order=pinned.desc,posted_on.desc,id.desc&limit=50').then(function (rows) {
+    rowsOf('notices').then(function (rows) {
+      rows.sort(by('-pinned', '-posted_on', '-id'));
       var box = $('noticeList');
       box.replaceChildren();
       clearDraft(box);
       if (!rows.length) { box.append(el('p', 'lead', '등록된 공지가 없습니다.')); return; }
-      rows.forEach(function (r, i) {
+      rows.slice(0, 50).forEach(function (r, i) {
         var d = el('details', 'notice'), s = el('summary'), title = el('span', null, r.title);
         if (r.pinned) title.prepend(el('em', 'pin', '중요'));
         var t = el('time', null, r.posted_on.replaceAll('-', '.'));

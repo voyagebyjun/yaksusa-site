@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>법회·기도 안내 | 이말산 약수사</title>
 <meta name="description" content="약수사 정기 법회(초하루·보름·지장재일·관음재일)와 기도 접수, 부처님오신날 연등과 불사 동참을 안내합니다.">
+<!-- 실제 정보를 다 채우기 전까지 검색엔진 수집을 막아 둠. 공개할 때 이 줄을 지우세요. -->
+<meta name="robots" content="noindex">
 <link rel="canonical" href="https://voyagebyjun.github.io/yaksusa-site/prayer.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -24,40 +26,44 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#content">본문 바로가기</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="index.html">약수사<small>은평 진관동</small></a>
-    <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu">☰</button>
-    <ul class="menu" id="menu">
-      <li><a href="about.html">약수사 소개</a>
-        <ul class="sub">
-          <li><a href="about.html#greeting">인사말</a></li>
-          <li><a href="about.html#history">연혁</a></li>
-          <li><a href="about.html#tour">경내 둘러보기</a></li>
-        </ul>
-      </li>
-      <li><a href="index.html#seasons">사계절</a></li>
-      <li><a href="prayer.html" aria-current="page">법회·기도</a>
-        <ul class="sub">
-          <li><a href="prayer.html#dharma">정기 법회</a></li>
-          <li><a href="prayer.html#prayer">기도 안내</a></li>
-          <li><a href="prayer.html#lantern">연등·불사</a></li>
-        </ul>
-      </li>
-      <li><a href="news.html">소식</a>
-        <ul class="sub">
-          <li><a href="news.html#schedule">이달의 일정</a></li>
-          <li><a href="news.html#notice">공지사항</a></li>
-        </ul>
-      </li>
-      <li><a href="index.html#visit">오시는 길</a></li>
-    </ul>
+    <button type="button" class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav aria-label="주 메뉴">
+      <ul class="menu" id="menu">
+        <li><a href="about.html">약수사 소개</a>
+          <ul class="sub">
+            <li><a href="about.html#greeting">인사말</a></li>
+            <li><a href="about.html#history">연혁</a></li>
+            <li><a href="about.html#tour">경내 둘러보기</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#seasons">사계절</a></li>
+        <li><a href="prayer.html" aria-current="page">법회·기도</a>
+          <ul class="sub">
+            <li><a href="prayer.html#dharma">정기 법회</a></li>
+            <li><a href="prayer.html#prayer">기도 안내</a></li>
+            <li><a href="prayer.html#lantern">연등·불사</a></li>
+          </ul>
+        </li>
+        <li><a href="news.html">소식</a>
+          <ul class="sub">
+            <li><a href="news.html#schedule">이달의 일정</a></li>
+            <li><a href="news.html#notice">공지사항</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#visit">오시는 길</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
-<div class="page-head"><img src="img/head-prayer.jpg" alt=""><div class="wrap"><h1>법회·기도</h1><p>정기 법회와 기도 안내</p></div></div>
-<main class="wrap">
+<div class="page-head"><img src="img/head-prayer.jpg" srcset="img/thumb/head-prayer.jpg 800w, img/head-prayer.jpg 1600w" sizes="100vw" alt="" decoding="async" width="800" height="600"><div class="wrap"><h1>법회·기도</h1><p>정기 법회와 기도 안내</p></div></div>
+<main class="wrap" id="content">
   <nav class="subnav" aria-label="하위 메뉴"><a href="#dharma">정기 법회</a><a href="#prayer">기도 안내</a><a href="#lantern">연등·불사</a></nav>
 
   <section class="block" id="dharma">
@@ -70,6 +76,7 @@
       <li><span>관음재일</span><span class="meta">매월 음력 24일 · 시간 확인</span></li>
     </ul>
   </section>
+
   <section class="block" id="prayer">
     <p class="label">기도 안내</p>
     <h2>상시 기도와 특별 기도<span class="draft">실제 기도 종류로 교체</span></h2>
@@ -79,8 +86,9 @@
       <li><span>입시 기도</span><span class="meta">입재일 확인</span></li>
       <li><span>천도재</span><span class="meta">종무소 상담</span></li>
     </ul>
-    <p class="note">기도 접수는 종무소로 전화하시거나 직접 방문해 주세요. 02-000-0000</p>
+    <p class="note">기도 접수는 종무소로 전화하시거나 직접 방문해 주세요. <a class="tel" href="tel:02-359-9176">02-359-9176</a></p>
   </section>
+
   <section class="block" id="lantern">
     <p class="label">연등·불사</p>
     <h2>연등과 불사 동참<span class="draft">내용 교체</span></h2>
@@ -89,30 +97,20 @@
       <p>진행 중인 불사가 있다면 이곳에 불사 내용과 동참 방법을 적습니다.</p>
     </div>
     <div class="tour">
-      <figure><img src="img/event-bathing.jpg" alt="부처님오신날 아기 부처님을 씻기는 관불" loading="lazy"><figcaption><b>부처님오신날</b><span>아기 부처님 관불</span></figcaption></figure>
-      <figure><img src="img/event-ceremony.jpg" alt="마당에서 열린 봄 행사" loading="lazy"><figcaption><b>경내 행사</b><span>행사 이름 기재 <span class="draft">확인 필요</span></span></figcaption></figure>
-      <figure><img src="img/event-offering.jpg" alt="정성껏 차린 공양물" loading="lazy"><figcaption><b>공양</b><span>법회 공양 준비</span></figcaption></figure>
-      <figure><img src="img/event-lantern-booth.jpg" alt="연등과 천막이 설치된 부처님오신날 경내" loading="lazy"><figcaption><b>부처님오신날 준비</b><span>연등을 걸고 접수처를 차린 경내</span></figcaption></figure>
-      <figure><img src="img/event-candles-night.jpg" alt="어둠 속에 줄지어 밝힌 등불" loading="lazy"><figcaption><b>등불 공양</b><span>어둠 속에 줄지어 밝힌 발원의 등불</span></figcaption></figure>
-      <figure><img src="img/event-teahouse.jpg" alt="약수사 무료 전통찻집 개원 현수막이 걸린 천막" loading="lazy"><figcaption><b>무료 전통찻집</b><span>경내에서 차 한 잔 나누는 자리 <span class="draft">운영 시기 확인</span></span></figcaption></figure>
+      <figure><button type="button" class="ph" data-full="img/event-bathing.jpg"><img src="img/thumb/event-bathing.jpg" alt="부처님오신날 아기 부처님을 씻기는 관불" loading="lazy" decoding="async" width="600" height="800"></button><figcaption><b>부처님오신날</b><span>아기 부처님 관불</span></figcaption></figure>
+      <figure><button type="button" class="ph" data-full="img/event-ceremony.jpg"><img src="img/thumb/event-ceremony.jpg" alt="마당에서 열린 봄 행사" loading="lazy" decoding="async" width="600" height="800"></button><figcaption><b>경내 행사</b><span>행사 이름 기재 <span class="draft">확인 필요</span></span></figcaption></figure>
+      <figure><button type="button" class="ph" data-full="img/event-offering.jpg"><img src="img/thumb/event-offering.jpg" alt="정성껏 차린 공양물" loading="lazy" decoding="async" width="600" height="800"></button><figcaption><b>공양</b><span>법회 공양 준비</span></figcaption></figure>
+      <figure><button type="button" class="ph" data-full="img/event-lantern-booth.jpg"><img src="img/thumb/event-lantern-booth.jpg" alt="연등 아래 무료 전통찻집 천막이 차려진 꽃마당" loading="lazy" decoding="async" width="450" height="800"></button><figcaption><b>무료 전통찻집</b><span>연등이 걸린 봄날, 꽃마당에서 차를 나눕니다.</span></figcaption></figure>
+      <figure><button type="button" class="ph" data-full="img/event-teahouse.jpg"><img src="img/thumb/event-teahouse.jpg" alt="약수사 무료 전통찻집 개원 현수막이 걸린 천막" loading="lazy" decoding="async" width="540" height="720"></button><figcaption><b>찻집 체험</b><span>밀크티 만들기·화전놀이 체험과 전통차 시음 <span class="draft">운영 시기 확인</span></span></figcaption></figure>
+      <figure><button type="button" class="ph" data-full="img/event-candles-night.jpg"><img src="img/thumb/event-candles-night.jpg" alt="어둠 속에 줄지어 밝힌 등불" loading="lazy" decoding="async" width="540" height="720"></button><figcaption><b>등불 공양</b><span>어둠 속에 줄지어 밝힌 발원의 등불</span></figcaption></figure>
     </div>
   </section>
 </main>
 <footer>
   <div class="wrap">
-    <div><strong>이말산 약수사</strong><br>서울 은평구 진관4로 18-19</div>
+    <div><strong>이말산 약수사</strong><br>서울 은평구 진관4로 18-19 · <a href="tel:02-359-9176">02-359-9176</a></div>
     <div>© 약수사</div>
   </div>
 </footer>
-<script>
-(function () {
-  var b = document.getElementById('burger'), m = document.getElementById('menu');
-  b.addEventListener('click', function () {
-    var open = m.classList.toggle('open');
-    b.setAttribute('aria-expanded', open); b.textContent = open ? '×' : '☰';
-  });
-  m.addEventListener('click', function (e) { if (e.target.tagName === 'A') { m.classList.remove('open'); b.textContent = '☰'; b.setAttribute('aria-expanded', false); } });
-})();
-</script>
 </body>
 </html>

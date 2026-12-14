@@ -105,6 +105,16 @@ const TABLES = {
     ],
     show: (r) => [`[${r.kind}] ${r.name}`, [r.day_text, r.time_text].filter(Boolean).join(' · ') + (r.show_home ? ' · 첫 화면' : '')],
   },
+  history: {
+    hint: '소개 → 약수사가 걸어온 길에 위에서부터 차례대로 보입니다. ↑ ↓ 로 순서를 바꿀 수 있습니다.',
+    order: [['sort', true], ['id', true]],
+    fields: [
+      { key: 'year_text', label: '연도 (예: 1965년)', type: 'text', required: true },
+      { key: 'title', label: '내용 (예: 대웅전 중창)', type: 'text', required: true },
+    ],
+    show: (r) => [r.year_text + ' · ' + r.title, ''],
+    reorder: true,
+  },
   photos: {
     hint: '어느 곳의 사진인지 고른 뒤, 새 사진을 올리거나 목록에서 순서를 바꾸고 고칠 수 있습니다. 사진은 자동으로 알맞은 크기로 줄여서 올라갑니다.',
     order: [['sort', true], ['id', true]],

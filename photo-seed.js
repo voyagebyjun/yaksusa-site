@@ -475,7 +475,7 @@ window.YAKSUSA_PHOTO_SEED = [
     "sort": 2,
     "wide": false,
     "caption": "경내 행사",
-    "sub": "행사 이름 기재 (확인 필요)",
+    "sub": "",
     "src": "img/event-ceremony.jpg",
     "thumb": "img/thumb/event-ceremony.jpg",
     "alt": "마당에서 열린 봄 행사"
@@ -505,7 +505,7 @@ window.YAKSUSA_PHOTO_SEED = [
     "sort": 5,
     "wide": false,
     "caption": "찻집 체험",
-    "sub": "밀크티 만들기·화전놀이 체험과 전통차 시음 (운영 시기 확인)",
+    "sub": "밀크티 만들기·화전놀이 체험과 전통차 시음",
     "src": "img/event-teahouse.jpg",
     "thumb": "img/thumb/event-teahouse.jpg",
     "alt": "약수사 무료 전통찻집 개원 현수막이 걸린 천막"

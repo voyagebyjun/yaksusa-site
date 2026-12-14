@@ -36,6 +36,15 @@ create table if not exists public.services (
   created_at timestamptz not null default now()
 );
 
+-- 연혁 (소개 > 약수사가 걸어온 길)
+create table if not exists public.history (
+  id bigint generated always as identity primary key,
+  year_text text not null,
+  title text not null,
+  sort int not null default 0,
+  created_at timestamptz not null default now()
+);
+
 -- 관리자 이메일 목록 (여기 있는 이메일로 로그인한 사람만 글을 고칠 수 있음)
 create table if not exists public.admins (
   email text primary key
@@ -52,12 +61,13 @@ $$;
 alter table public.notices  enable row level security;
 alter table public.events   enable row level security;
 alter table public.services enable row level security;
+alter table public.history  enable row level security;
 alter table public.admins   enable row level security;
 
 do $$
 declare t text;
 begin
-  foreach t in array array['notices', 'events', 'services'] loop
+  foreach t in array array['notices', 'events', 'services', 'history'] loop
     execute format('drop policy if exists "read_all" on public.%I', t);
     execute format('drop policy if exists "admin_write" on public.%I', t);
     execute format('create policy "read_all" on public.%I for select to anon, authenticated using (true)', t);
@@ -69,24 +79,7 @@ drop policy if exists "see_self" on public.admins;
 create policy "see_self" on public.admins for select to authenticated
   using (lower(email) = lower(auth.jwt() ->> 'email'));
 
--- 처음 내용 (지금 홈페이지에 있는 것과 같음. 관리자 페이지에서 고치면 됩니다)
-insert into public.services (kind, name, day_text, time_text, show_home, sort)
-select * from (values
-  ('법회', '초하루 법회', '매월 음력 1일', '', true, 1),
-  ('법회', '보름 법회', '매월 음력 15일', '', true, 2),
-  ('법회', '지장재일', '매월 음력 18일', '', true, 3),
-  ('법회', '관음재일', '매월 음력 24일', '', false, 4),
-  ('법회', '부처님오신날', '음력 4월 8일', '연등 접수는 종무소로 문의', true, 5),
-  ('기도', '상시 기도', '언제든 접수', '', false, 1),
-  ('기도', '백일 기도', '입재일 확인', '', false, 2),
-  ('기도', '입시 기도', '입재일 확인', '', false, 3),
-  ('기도', '천도재', '종무소 상담', '', false, 4)
-) v
-where not exists (select 1 from public.services);
-
-insert into public.notices (title, body, posted_on)
-select '홈페이지를 새로 열었습니다', '약수사 소식과 법회 일정을 이곳에서 알려드립니다.', current_date
-where not exists (select 1 from public.notices);
+-- 공지·일정·법회·기도·연혁은 비어 있는 상태로 시작합니다. 관리자 페이지에서 채우세요.
 
 
 -- ─────────────────────────────────────────────
@@ -172,10 +165,10 @@ select * from (values
   ('tour', 'img/hall-bodhisattva.jpg', 'img/thumb/hall-bodhisattva.jpg', '보관을 쓴 금빛 보살상', '', '', false, 8),
   ('tour', 'img/hall-lanterns.jpg', 'img/thumb/hall-lanterns.jpg', '법당 천장에 빼곡히 달린 연등', '', '', false, 9),
   ('events', 'img/event-bathing.jpg', 'img/thumb/event-bathing.jpg', '부처님오신날 아기 부처님을 씻기는 관불', '부처님오신날', '아기 부처님 관불', false, 1),
-  ('events', 'img/event-ceremony.jpg', 'img/thumb/event-ceremony.jpg', '마당에서 열린 봄 행사', '경내 행사', '행사 이름 기재 (확인 필요)', false, 2),
+  ('events', 'img/event-ceremony.jpg', 'img/thumb/event-ceremony.jpg', '마당에서 열린 봄 행사', '경내 행사', '', false, 2),
   ('events', 'img/event-offering.jpg', 'img/thumb/event-offering.jpg', '정성껏 차린 공양물', '공양', '법회 공양 준비', false, 3),
   ('events', 'img/event-lantern-booth.jpg', 'img/thumb/event-lantern-booth.jpg', '연등 아래 무료 전통찻집 천막이 차려진 꽃마당', '무료 전통찻집', '연등이 걸린 봄날, 꽃마당에서 차를 나눕니다.', false, 4),
-  ('events', 'img/event-teahouse.jpg', 'img/thumb/event-teahouse.jpg', '약수사 무료 전통찻집 개원 현수막이 걸린 천막', '찻집 체험', '밀크티 만들기·화전놀이 체험과 전통차 시음 (운영 시기 확인)', false, 5),
+  ('events', 'img/event-teahouse.jpg', 'img/thumb/event-teahouse.jpg', '약수사 무료 전통찻집 개원 현수막이 걸린 천막', '찻집 체험', '밀크티 만들기·화전놀이 체험과 전통차 시음', false, 5),
   ('events', 'img/event-candles-night.jpg', 'img/thumb/event-candles-night.jpg', '어둠 속에 줄지어 밝힌 등불', '등불 공양', '어둠 속에 줄지어 밝힌 발원의 등불', false, 6)
 ) v
 where not exists (select 1 from public.photos);

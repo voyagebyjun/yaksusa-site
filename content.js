@@ -9,7 +9,7 @@
   if (!connected && !demo) return;
 
   var $ = function (id) { return document.getElementById(id); };
-  if (!['serviceCards', 'dharmaList', 'prayerList', 'scheduleList', 'noticeList'].some($) && !document.querySelector('[data-photos]')) return;
+  if (!['serviceCards', 'dharmaList', 'prayerList', 'scheduleList', 'noticeList', 'historyList'].some($) && !document.querySelector('[data-photos]')) return;
 
   function rowsOf(table) {
     if (demo) return Promise.resolve(window.YaksusaDemo.load()[table].slice());
@@ -61,6 +61,8 @@
             cards.append(c);
           });
           clearDraft(cards);
+          var sec = cards.closest('section');
+          if (sec) sec.hidden = false;
         }
       }
       [['dharmaList', '법회'], ['prayerList', '기도']].forEach(function (pair) {
@@ -118,6 +120,21 @@
         d.append(s, body);
         if (i === 0 && r.pinned) d.open = true;
         box.append(d);
+      });
+    }).catch(function () {});
+  }
+
+  /* 연혁 */
+  if ($('historyList')) {
+    rowsOf('history').then(function (rows) {
+      if (!rows.length) return;
+      rows.sort(by('sort', 'id'));
+      var list = $('historyList');
+      list.replaceChildren();
+      rows.forEach(function (r) {
+        var li = el('li');
+        li.append(el('b', null, r.year_text), el('span', null, r.title));
+        list.append(li);
       });
     }).catch(function () {});
   }

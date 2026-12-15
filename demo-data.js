@@ -9,7 +9,10 @@
   function seed() {
     return {
       nextId: 100,
-      services: [],
+      services: [
+        { id: 1, kind: '법회', name: '신중기도 법회', day_text: '매월 음력 초하루', time_text: '오전 11시', show_home: true, sort: 1 },
+        { id: 2, kind: '법회', name: '화요 관음기도', day_text: '매주 화요일', time_text: '오전 11시', show_home: true, sort: 2 }
+      ],
       notices: [],
       history: [],
       photos: photos(),

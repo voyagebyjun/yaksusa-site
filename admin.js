@@ -93,17 +93,16 @@ const TABLES = {
     show: (r) => [r.title, r.event_date.replaceAll('-', '.') + (r.note ? ' · ' + r.note : '')],
   },
   services: {
-    hint: '법회·기도 페이지에 보입니다. "첫 화면 카드"를 켜면 첫 페이지 정기 법회 칸에도 나옵니다. 순서는 작은 숫자가 먼저입니다.',
+    hint: '법회·기도 페이지의 정기 법회에 보입니다. "첫 화면 카드"를 켜면 첫 페이지 정기 법회 칸에도 나옵니다. 순서는 작은 숫자가 먼저입니다.',
     order: [['kind', false], ['sort', true]],
     fields: [
-      { key: 'kind', label: '구분', type: 'select', options: ['법회', '기도'], def: () => '법회' },
-      { key: 'name', label: '이름 (예: 초하루 법회)', type: 'text', required: true },
-      { key: 'day_text', label: '날짜 (예: 매월 음력 1일)', type: 'text' },
-      { key: 'time_text', label: '시간·안내 (예: 오전 10시)', type: 'text' },
+      { key: 'name', label: '이름 (예: 신중기도 법회)', type: 'text', required: true },
+      { key: 'day_text', label: '날짜 (예: 매월 음력 초하루)', type: 'text' },
+      { key: 'time_text', label: '시간·안내 (예: 오전 11시)', type: 'text' },
       { key: 'sort', label: '순서', type: 'number', def: () => 0 },
       { key: 'show_home', label: '첫 화면 카드에 표시', type: 'check' },
     ],
-    show: (r) => [`[${r.kind}] ${r.name}`, [r.day_text, r.time_text].filter(Boolean).join(' · ') + (r.show_home ? ' · 첫 화면' : '')],
+    show: (r) => [r.name, [r.day_text, r.time_text].filter(Boolean).join(' · ') + (r.show_home ? ' · 첫 화면' : '')],
   },
   history: {
     hint: '소개 → 약수사가 걸어온 길에 위에서부터 차례대로 보입니다. ↑ ↓ 로 순서를 바꿀 수 있습니다.',

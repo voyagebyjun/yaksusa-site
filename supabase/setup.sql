@@ -79,7 +79,13 @@ drop policy if exists "see_self" on public.admins;
 create policy "see_self" on public.admins for select to authenticated
   using (lower(email) = lower(auth.jwt() ->> 'email'));
 
--- 공지·일정·법회·기도·연혁은 비어 있는 상태로 시작합니다. 관리자 페이지에서 채우세요.
+-- 정기 법회 (지금 홈페이지와 같음). 공지·일정·연혁은 비어 있는 상태로 시작합니다.
+insert into public.services (kind, name, day_text, time_text, show_home, sort)
+select * from (values
+  ('법회', '신중기도 법회', '매월 음력 초하루', '오전 11시', true, 1),
+  ('법회', '화요 관음기도', '매주 화요일', '오전 11시', true, 2)
+) v
+where not exists (select 1 from public.services);
 
 
 -- ─────────────────────────────────────────────

@@ -52,7 +52,7 @@
       rows.sort(by('sort', 'id'));
       var cards = $('serviceCards');
       if (cards) {
-        var home = rows.filter(function (r) { return r.kind === '법회' && r.show_home; });
+        var home = rows.filter(function (r) { return (r.kind || '법회') === '법회' && r.show_home; });
         if (home.length) {
           cards.replaceChildren();
           home.forEach(function (r) {
@@ -68,7 +68,7 @@
       [['dharmaList', '법회'], ['prayerList', '기도']].forEach(function (pair) {
         var list = $(pair[0]);
         if (!list) return;
-        var mine = rows.filter(function (r) { return r.kind === pair[1]; });
+        var mine = rows.filter(function (r) { return (r.kind || '법회') === pair[1]; });
         if (!mine.length) return;
         list.replaceChildren();
         mine.forEach(function (r) {

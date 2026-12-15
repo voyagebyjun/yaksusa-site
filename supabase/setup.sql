@@ -137,7 +137,7 @@ create policy "photos_admin_delete" on storage.objects for delete to authenticat
 insert into public.photos (section, src, thumb, alt, caption, sub, wide, sort)
 select * from (values
   ('hero', 'img/hero-spring.jpg', 'img/thumb/hero-spring.jpg', '소나무와 진달래 너머 파란 하늘 아래 전각', '소나무 아래 진달래 피는 언덕', '봄', false, 1),
-  ('hero', 'img/hero-summer.jpg', 'img/thumb/hero-summer.jpg', '짙은 숲과 들꽃 너머의 전각', '짙은 숲 그늘, 들꽃 피는 마당', '여름', false, 2),
+  ('hero', 'img/hero-summer.jpg', 'img/thumb/hero-summer.jpg', '짙은 숲과 들꽃 너머의 전각', '푸른 숲과 들꽃 피는 마당', '여름', false, 2),
   ('hero', 'img/hero-autumn.jpg', 'img/thumb/hero-autumn.jpg', '단풍과 은행이 물든 경내', '단풍과 은행이 물드는 경내', '가을', false, 3),
   ('hero', 'img/hero-winter.jpg', 'img/thumb/hero-winter.jpg', '눈 덮인 소나무와 돌계단, 전각', '눈 덮인 소나무와 돌계단', '겨울', false, 4),
   ('spring', 'img/spring-lanterns-hall.jpg', 'img/thumb/spring-lanterns-hall.jpg', '연등이 걸린 봄날의 전각과 벚꽃', '', '', true, 1),
@@ -146,7 +146,7 @@ select * from (values
   ('spring', 'img/spring-blossom-wall.jpg', 'img/thumb/spring-blossom-wall.jpg', '기와 담장 위로 흐드러진 흰 꽃', '', '', true, 4),
   ('spring', 'img/spring-garden.jpg', 'img/thumb/spring-garden.jpg', '꽃밭과 돌계단 너머 진달래 핀 전각', '', '', false, 5),
   ('spring', 'img/spring-lanterns.jpg', 'img/thumb/spring-lanterns.jpg', '연등이 걸린 오르는 길과 벚꽃', '', '', false, 6),
-  ('summer', 'img/hero-summer.jpg', 'img/thumb/hero-summer.jpg', '짙은 숲과 들꽃 너머의 전각', '', '', true, 1),
+  ('summer', 'img/summer-daylily-yard.jpg', 'img/thumb/summer-daylily-yard.jpg', '원추리꽃과 화단이 핀 여름 마당', '', '', true, 1),
   ('summer', 'img/summer-roses.jpg', 'img/thumb/summer-roses.jpg', '파란 하늘 아래 붉은 장미', '', '', false, 2),
   ('summer', 'img/summer-roses-lanterns.jpg', 'img/thumb/summer-roses-lanterns.jpg', '연등 아래 핀 장미', '', '', false, 3),
   ('summer', 'img/summer-daisy-hall.jpg', 'img/thumb/summer-daisy-hall.jpg', '흰 들꽃이 핀 비탈 위의 전각', '', '', false, 4),

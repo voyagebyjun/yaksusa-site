@@ -14,7 +14,7 @@ window.YAKSUSA_PHOTO_SEED = [
     "section": "hero",
     "sort": 2,
     "wide": false,
-    "caption": "짙은 숲 그늘, 들꽃 피는 마당",
+    "caption": "푸른 숲과 들꽃 피는 마당",
     "sub": "여름",
     "src": "img/hero-summer.jpg",
     "thumb": "img/thumb/hero-summer.jpg",
@@ -106,9 +106,9 @@ window.YAKSUSA_PHOTO_SEED = [
     "wide": true,
     "caption": "",
     "sub": "",
-    "src": "img/hero-summer.jpg",
-    "thumb": "img/thumb/hero-summer.jpg",
-    "alt": "짙은 숲과 들꽃 너머의 전각"
+    "src": "img/summer-daylily-yard.jpg",
+    "thumb": "img/thumb/summer-daylily-yard.jpg",
+    "alt": "원추리꽃과 화단이 핀 여름 마당"
   },
   {
     "section": "summer",

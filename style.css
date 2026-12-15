@@ -155,10 +155,6 @@ dd { margin: 0; }
 .greet figure { margin: 0; }
 .greet .ph img { aspect-ratio: 3/4; }
 .greet .body { margin-top: 0; }
-.bio { margin-top: 36px; }
-.bio h3 { font-size: 19px; }
-.bio .timeline { margin-top: 12px; }
-.bio .timeline li { padding: 10px 0; font-size: 15.5px; }
 .list.wrap-meta .meta { white-space: normal; text-align: right; word-break: keep-all; }
 .list.wrap-meta li > span:first-child { white-space: nowrap; flex-shrink: 0; }
 

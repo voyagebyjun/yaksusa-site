@@ -36,10 +36,10 @@ create table if not exists public.services (
   created_at timestamptz not null default now()
 );
 
--- 연혁 (소개 > 약수사가 걸어온 길)
+-- 주지스님 약력 (소개 > 주지 신라스님 약력)
 create table if not exists public.history (
   id bigint generated always as identity primary key,
-  year_text text not null,
+  year_text text not null default '',
   title text not null,
   sort int not null default 0,
   created_at timestamptz not null default now()
@@ -79,13 +79,25 @@ drop policy if exists "see_self" on public.admins;
 create policy "see_self" on public.admins for select to authenticated
   using (lower(email) = lower(auth.jwt() ->> 'email'));
 
--- 정기 법회 (지금 홈페이지와 같음). 공지·일정·연혁은 비어 있는 상태로 시작합니다.
+-- 정기 법회 (지금 홈페이지와 같음). 공지·일정은 비어 있는 상태로 시작합니다.
 insert into public.services (kind, name, day_text, time_text, show_home, sort)
 select * from (values
   ('법회', '신중기도 법회', '매월 음력 초하루', '오전 11시', true, 1),
   ('법회', '화요 관음기도', '매주 화요일', '오전 11시', true, 2)
 ) v
 where not exists (select 1 from public.services);
+
+-- 주지스님 약력 (지금 홈페이지와 같음)
+insert into public.history (year_text, title, sort)
+select * from (values
+  ('1974년', '경북고등학교 졸업', 1),
+  ('1978년', '동국대학교 불교대학 졸업', 2),
+  ('1980년', '고려대학교 교육대학원 상담심리 졸업 (교육학 석사)', 3),
+  ('', '조계종 국제포교사 · 중앙포교사 역임', 4),
+  ('', '인천 능인사 주지 역임', 5),
+  ('1989년~', '약수사 주지 (현)', 6)
+) v
+where not exists (select 1 from public.history);
 
 
 -- ─────────────────────────────────────────────

@@ -105,13 +105,13 @@ const TABLES = {
     show: (r) => [r.name, [r.day_text, r.time_text].filter(Boolean).join(' · ') + (r.show_home ? ' · 첫 화면' : '')],
   },
   history: {
-    hint: '소개 → 약수사가 걸어온 길에 위에서부터 차례대로 보입니다. ↑ ↓ 로 순서를 바꿀 수 있습니다.',
+    hint: '소개 → 주지 신라스님 약력에 위에서부터 차례대로 보입니다. ↑ ↓ 로 순서를 바꿀 수 있습니다. 연도는 비워 두어도 됩니다.',
     order: [['sort', true], ['id', true]],
     fields: [
-      { key: 'year_text', label: '연도 (예: 1965년)', type: 'text', required: true },
-      { key: 'title', label: '내용 (예: 대웅전 중창)', type: 'text', required: true },
+      { key: 'year_text', label: '연도 (예: 1974년, 없으면 비워 두세요)', type: 'text' },
+      { key: 'title', label: '내용 (예: 경북고등학교 졸업)', type: 'text', required: true },
     ],
-    show: (r) => [r.year_text + ' · ' + r.title, ''],
+    show: (r) => [(r.year_text ? r.year_text + ' · ' : '') + r.title, ''],
     reorder: true,
   },
   photos: {

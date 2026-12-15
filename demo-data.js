@@ -14,7 +14,14 @@
         { id: 2, kind: '법회', name: '화요 관음기도', day_text: '매주 화요일', time_text: '오전 11시', show_home: true, sort: 2 }
       ],
       notices: [],
-      history: [],
+      history: [
+        { id: 11, year_text: '1974년', title: '경북고등학교 졸업', sort: 1 },
+        { id: 12, year_text: '1978년', title: '동국대학교 불교대학 졸업', sort: 2 },
+        { id: 13, year_text: '1980년', title: '고려대학교 교육대학원 상담심리 졸업 (교육학 석사)', sort: 3 },
+        { id: 14, year_text: '', title: '조계종 국제포교사 · 중앙포교사 역임', sort: 4 },
+        { id: 15, year_text: '', title: '인천 능인사 주지 역임', sort: 5 },
+        { id: 16, year_text: '1989년~', title: '약수사 주지 (현)', sort: 6 }
+      ],
       photos: photos(),
       events: []
     };
@@ -22,7 +29,7 @@
   window.YaksusaDemo = {
     active: function () { return !!localStorage.getItem(KEY); },
     load: function () {
-      try { var d = JSON.parse(localStorage.getItem(KEY)); if (d) { if (!d.photos) d.photos = photos(); if (!d.history) d.history = []; return d; } } catch (e) {}
+      try { var d = JSON.parse(localStorage.getItem(KEY)); if (d) { if (!d.photos) d.photos = photos(); if (!d.history) d.history = seed().history; return d; } } catch (e) {}
       var s = seed(); localStorage.setItem(KEY, JSON.stringify(s)); return s;
     },
     save: function (d) { localStorage.setItem(KEY, JSON.stringify(d)); }, // 공간이 모자라면 오류를 던짐

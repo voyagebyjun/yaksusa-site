@@ -14,11 +14,11 @@ window.YAKSUSA_PHOTO_SEED = [
     "section": "hero",
     "sort": 2,
     "wide": false,
-    "caption": "푸른 숲과 들꽃 피는 마당",
+    "caption": "오색 연등 걸린 경내 길",
     "sub": "여름",
-    "src": "img/hero-summer.jpg",
-    "thumb": "img/thumb/hero-summer.jpg",
-    "alt": "짙은 숲과 들꽃 너머의 전각"
+    "src": "img/hero-summer-lantern.jpg",
+    "thumb": "img/thumb/hero-summer-lantern.jpg",
+    "alt": "오색 연등이 걸린 경내 길과 전각"
   },
   {
     "section": "hero",

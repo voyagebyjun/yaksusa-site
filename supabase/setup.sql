@@ -137,7 +137,7 @@ create policy "photos_admin_delete" on storage.objects for delete to authenticat
 insert into public.photos (section, src, thumb, alt, caption, sub, wide, sort)
 select * from (values
   ('hero', 'img/hero-spring.jpg', 'img/thumb/hero-spring.jpg', '소나무와 진달래 너머 파란 하늘 아래 전각', '소나무 아래 진달래 피는 언덕', '봄', false, 1),
-  ('hero', 'img/hero-summer.jpg', 'img/thumb/hero-summer.jpg', '짙은 숲과 들꽃 너머의 전각', '푸른 숲과 들꽃 피는 마당', '여름', false, 2),
+  ('hero', 'img/hero-summer-lantern.jpg', 'img/thumb/hero-summer-lantern.jpg', '오색 연등이 걸린 경내 길과 전각', '오색 연등 걸린 경내 길', '여름', false, 2),
   ('hero', 'img/hero-autumn.jpg', 'img/thumb/hero-autumn.jpg', '단풍과 은행이 물든 경내', '단풍과 은행이 물드는 경내', '가을', false, 3),
   ('hero', 'img/hero-winter.jpg', 'img/thumb/hero-winter.jpg', '눈 덮인 소나무와 돌계단, 전각', '눈 덮인 소나무와 돌계단', '겨울', false, 4),
   ('spring', 'img/spring-lanterns-hall.jpg', 'img/thumb/spring-lanterns-hall.jpg', '연등이 걸린 봄날의 전각과 벚꽃', '', '', true, 1),
